@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\USER\\OneDrive\\Desktop\\Desktop\\MyConsoleApp\\MyConsoleApp\\MyConsoleApp.csproj": {}
+    "C:\\Users\\USER\\OneDrive\\Desktop\\Desktop\\W01-DotNet-Assignment\\MyConsoleApp\\MyConsoleApp.csproj": {}
   },
   "projects": {
-    "C:\\Users\\USER\\OneDrive\\Desktop\\Desktop\\MyConsoleApp\\MyConsoleApp\\MyConsoleApp.csproj": {
+    "C:\\Users\\USER\\OneDrive\\Desktop\\Desktop\\W01-DotNet-Assignment\\MyConsoleApp\\MyConsoleApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\USER\\OneDrive\\Desktop\\Desktop\\MyConsoleApp\\MyConsoleApp\\MyConsoleApp.csproj",
+        "projectUniqueName": "C:\\Users\\USER\\OneDrive\\Desktop\\Desktop\\W01-DotNet-Assignment\\MyConsoleApp\\MyConsoleApp.csproj",
         "projectName": "MyConsoleApp",
-        "projectPath": "C:\\Users\\USER\\OneDrive\\Desktop\\Desktop\\MyConsoleApp\\MyConsoleApp\\MyConsoleApp.csproj",
+        "projectPath": "C:\\Users\\USER\\OneDrive\\Desktop\\Desktop\\W01-DotNet-Assignment\\MyConsoleApp\\MyConsoleApp.csproj",
         "packagesPath": "C:\\Users\\USER\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\USER\\OneDrive\\Desktop\\Desktop\\MyConsoleApp\\MyConsoleApp\\obj\\",
+        "outputPath": "C:\\Users\\USER\\OneDrive\\Desktop\\Desktop\\W01-DotNet-Assignment\\MyConsoleApp\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\USER\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -42,6 +42,12 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.4, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

@@ -1,23 +1,40 @@
-﻿// Prints "Hello, World!"
-Console.WriteLine("Hello, World!");
+﻿using System.Text;
 
-// Use string interpolation to output the current date and time
-Console.WriteLine($"The current time is {DateTime.Now}");
+string salesDirectory = "sales";
+string outputFile = "SalesSummary.txt";
 
-// Get the current date
-DateTime today = DateTime.Now;
+GenerateSalesSummary(salesDirectory, outputFile);
 
-// Find the next Christmas date
-DateTime nextChristmas = new DateTime(today.Year, 12, 25);
-
-// If today's date is past Christmas, set next Christmas to next year
-if (today > nextChristmas)
+static void GenerateSalesSummary(string directoryPath, string outputPath)
 {
-    nextChristmas = new DateTime(today.Year + 1, 12, 25);
+    var report = new StringBuilder();
+    report.AppendLine("Sales Summary");
+    report.AppendLine("----------------------------");
+
+    decimal totalSales = 0;
+    var details = new Dictionary<string, decimal>();
+
+    foreach (var file in Directory.GetFiles(directoryPath))
+    {
+        decimal fileTotal = 0;
+
+        foreach (var line in File.ReadAllLines(file))
+        {
+            fileTotal += decimal.Parse(line);
+        }
+
+        details.Add(Path.GetFileName(file), fileTotal);
+        totalSales += fileTotal;
+    }
+
+    report.AppendLine($" Total Sales: {totalSales:C}");
+    report.AppendLine();
+    report.AppendLine(" Details:");
+
+    foreach (var item in details)
+    {
+        report.AppendLine($"  {item.Key}: {item.Value:C}");
+    }
+
+    File.WriteAllText(outputPath, report.ToString());
 }
-
-// Calculate the difference in days
-int daysUntilChristmas = (nextChristmas - today).Days;
-
-// Print the number of days until Christmas using string interpolation
-Console.WriteLine($"There are {daysUntilChristmas} days until Christmas.");

@@ -1,0 +1,7 @@
+Sales Summary
+----------------------------
+ Total Sales: $14,000.00
+
+ Details:
+  february.txt: $6,500.00
+  january.txt: $7,500.00
